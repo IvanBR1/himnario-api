@@ -114,6 +114,7 @@
     setAnchoring(activeSettings.horizontalAlign, activeSettings.verticalAlign);
     root.style.setProperty('--verse-font-family', activeSettings.fontFamily);
     root.style.setProperty('--verse-font-size', `${safe.clamp(activeSettings.fontSize, 18, 96, 52)}px`);
+    root.style.setProperty('--verse-reference-size', `${safe.clamp(activeSettings.referenceSize, 14, 64, 32)}px`);
     root.style.setProperty('--verse-text-color', activeSettings.textColor);
     root.style.setProperty('--verse-container-bg', safe.hexToRgba(activeSettings.backgroundColor, safe.clamp(activeSettings.backgroundOpacity, 0, 100, 88) / 100));
     root.style.setProperty('--verse-text-align', activeSettings.textAlign);

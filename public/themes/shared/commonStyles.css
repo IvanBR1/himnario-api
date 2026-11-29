@@ -50,6 +50,22 @@ body { background: transparent; }
     white-space: pre-line;
 }
 .verse-reference { color: var(--verse-text-color); font-family: var(--verse-font-family); text-align: var(--verse-text-align); text-shadow: var(--verse-text-shadow); }
+#verse-reference {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: var(--verse-reference-size, 32px);
+    color: var(--verse-reference-color, #e4c27c);
+}
+.classic-card { --verse-reference-color: #9ecbff; }
+.broadcast-card { --verse-reference-color: #a8ccff; }
+.glass-card { --verse-reference-color: #b4e7ff; }
+.editorial-card { --verse-reference-color: #6f1d2b; }
+.minimal-card { --verse-reference-color: #bacde1; }
+.neon-card { --verse-reference-color: #9defff; }
+.ribbon-card { --verse-reference-color: #fff0c4; }
+.spotlight-card { --verse-reference-color: #e6c787; }
 body[data-auto-fit="true"] .verse-text { width: 100%; min-width: 0; }
 body[data-auto-fit="true"] .verse-text,
 body[data-auto-fit="true"] .verse-text * {

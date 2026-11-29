@@ -32,6 +32,7 @@ const hymnNumberCollator = new Intl.Collator('es-MX', { numeric: true, sensitivi
 const controls = {
   horizontalAlign: $('horizontal-align'), verticalAlign: $('vertical-align'), autoFit: $('auto-fit-toggle'),
   fontFamily: $('font-family'), fontSize: $('font-size'),
+  referenceSize: $('reference-size'),
   textColor: $('text-color'), textAlign: $('text-align'), lineHeight: $('line-height'),
   backgroundColor: $('background-color'), backgroundOpacity: $('background-opacity'),
   backgroundVisible: $('background-toggle'), padding: $('padding'), maxWidth: $('max-width'), textEffect: $('text-effect')
@@ -477,7 +478,7 @@ function getThemeDefaults() {
 }
 
 function updateSettingOutputs() {
-  const units = { 'font-size': ' px', 'line-height': '', 'background-opacity': '%', padding: ' px', 'max-width': ' px' };
+  const units = { 'reference-size': ' px', 'font-size': ' px', 'line-height': '', 'background-opacity': '%', padding: ' px', 'max-width': ' px' };
   Object.entries(units).forEach(([id, unit]) => { $(`${id}-value`).textContent = `${$(id).value}${unit}`; });
 }
 
@@ -485,6 +486,7 @@ function syncThemeSettingsUI() {
   const values = {
     horizontalAlign: themeSettings.horizontalAlign, verticalAlign: themeSettings.verticalAlign,
     fontSize: themeSettings.fontSize, textColor: themeSettings.textColor,
+    referenceSize: themeSettings.referenceSize,
     textAlign: themeSettings.textAlign, lineHeight: themeSettings.lineHeight, backgroundColor: themeSettings.backgroundColor,
     backgroundOpacity: themeSettings.backgroundOpacity, padding: themeSettings.padding, maxWidth: themeSettings.maxWidth, textEffect: themeSettings.textEffect
   };
@@ -520,6 +522,7 @@ function updateThemeSettings() {
     horizontalAlign: controls.horizontalAlign.value, verticalAlign: controls.verticalAlign.value,
     autoFit: controls.autoFit.checked, fontFamily: controls.fontFamily.value,
     fontSize: Number(controls.fontSize.value), textColor: controls.textColor.value, textAlign: controls.textAlign.value,
+    referenceSize: Number(controls.referenceSize.value),
     lineHeight: Number(controls.lineHeight.value), backgroundColor: controls.backgroundColor.value,
     backgroundOpacity: Number(controls.backgroundOpacity.value), backgroundVisible: controls.backgroundVisible.checked,
     padding: Number(controls.padding.value), maxWidth: Number(controls.maxWidth.value), textEffect: controls.textEffect.value
@@ -587,7 +590,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     saveState();
   });
 
-  [controls.fontSize, controls.lineHeight, controls.backgroundOpacity, controls.padding, controls.maxWidth].forEach(input => input.addEventListener('input', updateThemeSettings));
+  [controls.referenceSize, controls.fontSize, controls.lineHeight, controls.backgroundOpacity, controls.padding, controls.maxWidth].forEach(input => input.addEventListener('input', updateThemeSettings));
   [controls.horizontalAlign, controls.verticalAlign, controls.autoFit, controls.fontFamily, controls.textColor, controls.textAlign, controls.backgroundColor, controls.backgroundVisible, controls.textEffect].forEach(input => input.addEventListener('change', updateThemeSettings));
   elements.reset.addEventListener('click', () => { themeSettings = getThemeDefaults(); syncThemeSettingsUI(); sendThemeSettings(); if (isVisible) sendCurrentLine(); saveState(); });
   elements.settingsButton.addEventListener('click', () => toggleSettings(!elements.settingsDrawer.classList.contains('open')));
